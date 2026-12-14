@@ -1,0 +1,734 @@
+Found 15 test(s).
+Creating test database for alias 'default' ('test_college_db')...
+Operations to perform:
+  Synchronize unmigrated apps: messages, rest_framework, staticfiles
+  Apply all migrations: academics, accounts, admin, auth, authtoken, contenttypes, operations, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying accounts.0001_initial... OK
+  Applying academics.0001_initial... OK
+  Applying academics.0002_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying authtoken.0001_initial... OK
+  Applying authtoken.0002_auto_20160226_1747... OK
+  Applying authtoken.0003_tokenproxy... OK
+  Applying authtoken.0004_alter_tokenproxy_options... OK
+  Applying operations.0001_initial... OK
+  Applying sessions.0001_initial... OK
+System check identified no issues (0 silenced).
+test_bulk_attendance (accounts.test_final.FinalTests.test_bulk_attendance) ... Demo data created.
+Bad Request: /attendance/bulk/
+ok
+test_deletion_keeps_history (accounts.test_final.FinalTests.test_deletion_keeps_history) ... Demo data created.
+Not Found: /api/students/2/
+Not Found: /api/faculty/2/
+Bad Request: /api/users/4/
+ok
+test_password_reset_page (accounts.test_final.FinalTests.test_password_reset_page) ... Demo data created.
+ok
+test_permission_matrix (accounts.test_final.FinalTests.test_permission_matrix) ... Demo data created.
+Forbidden: /api/users/
+Forbidden (Permission denied): /manage/users/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 21, in listing
+    check(request, key)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/users/
+Forbidden (Permission denied): /manage/users/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/departments/
+Forbidden (Permission denied): /manage/departments/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/courses/
+Forbidden (Permission denied): /manage/courses/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/semesters/
+Forbidden (Permission denied): /manage/semesters/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/subjects/
+Forbidden (Permission denied): /manage/subjects/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/faculty/
+Forbidden (Permission denied): /manage/faculty/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/students/
+Forbidden (Permission denied): /manage/students/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/enrollments/
+Forbidden (Permission denied): /manage/enrollments/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Bad Request: /api/attendance/
+Bad Request: /api/examinations/
+Bad Request: /api/marks/
+Forbidden: /api/fee-structures/
+Forbidden (Permission denied): /manage/fee-structures/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 21, in listing
+    check(request, key)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/fee-structures/
+Forbidden (Permission denied): /manage/fee-structures/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/student-fees/
+Forbidden (Permission denied): /manage/student-fees/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 21, in listing
+    check(request, key)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/student-fees/
+Forbidden (Permission denied): /manage/student-fees/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/payments/
+Forbidden (Permission denied): /manage/payments/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 21, in listing
+    check(request, key)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/payments/
+Forbidden (Permission denied): /manage/payments/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/timetable/
+Forbidden (Permission denied): /manage/timetable/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Bad Request: /api/notices/
+Forbidden: /api/users/
+Forbidden (Permission denied): /manage/users/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 21, in listing
+    check(request, key)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/users/
+Forbidden (Permission denied): /manage/users/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/departments/
+Forbidden (Permission denied): /manage/departments/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/courses/
+Forbidden (Permission denied): /manage/courses/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/semesters/
+Forbidden (Permission denied): /manage/semesters/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/subjects/
+Forbidden (Permission denied): /manage/subjects/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/faculty/
+Forbidden (Permission denied): /manage/faculty/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 21, in listing
+    check(request, key)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/faculty/
+Forbidden (Permission denied): /manage/faculty/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/students/
+Forbidden (Permission denied): /manage/students/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/enrollments/
+Forbidden (Permission denied): /manage/enrollments/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/attendance/
+Forbidden (Permission denied): /manage/attendance/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/examinations/
+Forbidden (Permission denied): /manage/examinations/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/marks/
+Forbidden (Permission denied): /manage/marks/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/fee-structures/
+Forbidden (Permission denied): /manage/fee-structures/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/student-fees/
+Forbidden (Permission denied): /manage/student-fees/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/payments/
+Forbidden (Permission denied): /manage/payments/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/timetable/
+Forbidden (Permission denied): /manage/timetable/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+Forbidden: /api/notices/
+Forbidden (Permission denied): /manage/notices/new/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 66, in edit
+    check(request, key, True)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+ok
+test_reports_receipt_dashboards (accounts.test_final.FinalTests.test_reports_receipt_dashboards) ... Demo data created.
+Not Found: /receipt/5/
+Forbidden (Permission denied): /attendance/bulk/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/extras.py", line 53, in bulk
+    if not r.can_write(request.user, "attendance"): raise PermissionDenied
+                                                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+ok
+test_crud_api_and_web (accounts.test_phase2.Phase2Tests.test_crud_api_and_web) ... Demo data created.
+Conflict: /api/departments/6/
+ok
+test_every_list_and_form_renders (accounts.test_phase2.Phase2Tests.test_every_list_and_form_renders) ... Demo data created.
+ok
+test_faculty_limits (accounts.test_phase2.Phase2Tests.test_faculty_limits) ... Demo data created.
+Bad Request: /api/examinations/
+Forbidden: /api/payments/
+ok
+test_student_isolation (accounts.test_phase2.Phase2Tests.test_student_isolation) ... Demo data created.
+Not Found: /api/payments/9/
+Forbidden: /api/notices/
+Forbidden (Permission denied): /manage/users/
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/core/handlers/base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/django/contrib/auth/decorators.py", line 59, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/run/accounts/web.py", line 21, in listing
+    check(request, key)
+  File "/home/claude/work/run/accounts/web.py", line 17, in check
+    if not allowed: raise PermissionDenied
+                    ^^^^^^^^^^^^^^^^^^^^^^
+django.core.exceptions.PermissionDenied
+ok
+test_validation (accounts.test_phase2.Phase2Tests.test_validation) ... Demo data created.
+Bad Request: /api/payments/
+Bad Request: /api/departments/
+Bad Request: /api/students/
+Not Found: /api/students/999/
+ok
+test_each_role_dashboard (accounts.tests.CoreTests.test_each_role_dashboard) ... Demo data created.
+ok
+test_login_required (accounts.tests.CoreTests.test_login_required) ... Demo data created.
+ok
+test_student_blocked_from_admin (accounts.tests.CoreTests.test_student_blocked_from_admin) ... Demo data created.
+ok
+test_student_cannot_see_others_fees (accounts.tests.CoreTests.test_student_cannot_see_others_fees) ... Demo data created.
+ok
+test_validation (accounts.tests.CoreTests.test_validation) ... Demo data created.
+ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 12.476s
+
+OK
+Destroying test database for alias 'default' ('test_college_db')...

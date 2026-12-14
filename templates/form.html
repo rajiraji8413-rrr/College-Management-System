@@ -1,0 +1,227 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    {{ key|title }} | College ERP
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .erp-form-wrapper {
+        max-width: 760px;
+        margin: 35px auto;
+    }
+
+    .erp-form-card {
+        background: #171719;
+        border: 1px solid #38383d;
+        border-radius: 18px;
+        padding: 32px;
+        box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+    }
+
+    .erp-form-title {
+        color: #ff9418;
+        font-size: 27px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        text-transform: capitalize;
+    }
+
+    .erp-form-subtitle {
+        color: #b8b8c2;
+        margin-bottom: 28px;
+        font-size: 14px;
+    }
+
+    .erp-form-card form p,
+    .erp-form-card form div {
+        margin-bottom: 18px;
+    }
+
+    .erp-form-card label {
+        display: block;
+        color: #f5f5f5 !important;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .erp-form-card input,
+    .erp-form-card select,
+    .erp-form-card textarea {
+        width: 100%;
+        background: #242428 !important;
+        color: #ffffff !important;
+        border: 1px solid #45454d !important;
+        border-radius: 9px;
+        padding: 11px 13px;
+        outline: none;
+    }
+
+    .erp-form-card input:focus,
+    .erp-form-card select:focus,
+    .erp-form-card textarea:focus {
+        border-color: #ff9418 !important;
+        box-shadow: 0 0 0 3px rgba(255,148,24,0.15);
+    }
+
+    .erp-form-card select option {
+        background: #242428;
+        color: white;
+    }
+
+    .erp-form-card .helptext,
+    .erp-form-card small {
+        display: block;
+        color: #a5a5af !important;
+        font-size: 12px;
+        margin-top: 6px;
+    }
+
+    .erp-form-card ul.errorlist {
+        color: #ff6868 !important;
+        padding-left: 20px;
+        font-size: 13px;
+    }
+
+    .erp-save-btn {
+        background: #ff9418;
+        color: #111111;
+        border: none;
+        padding: 11px 27px;
+        border-radius: 9px;
+        font-weight: 700;
+    }
+
+    .erp-save-btn:hover {
+        background: #ffad42;
+        color: #111111;
+    }
+
+    .erp-cancel-btn {
+        background: #303036;
+        color: #ffffff;
+        border: 1px solid #505058;
+        padding: 10px 23px;
+        border-radius: 9px;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .erp-cancel-btn:hover {
+        background: #414149;
+        color: white;
+    }
+
+    .erp-delete-warning {
+        background: #2b1919;
+        border: 1px solid #743838;
+        border-radius: 12px;
+        padding: 20px;
+        color: #f5caca;
+        margin: 22px 0;
+    }
+
+    .erp-delete-warning strong {
+        color: #ff7777 !important;
+    }
+
+    .erp-delete-btn {
+        background: #dc3545;
+        color: white;
+        border: none;
+        padding: 11px 22px;
+        border-radius: 9px;
+        font-weight: 700;
+    }
+
+    .erp-delete-btn:hover {
+        background: #bb2635;
+    }
+
+    @media(max-width: 576px) {
+        .erp-form-card {
+            padding: 20px;
+        }
+
+        .erp-form-title {
+            font-size: 22px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="erp-form-wrapper">
+    <div class="erp-form-card">
+
+        {% if delete %}
+
+            <h1 class="erp-form-title">Delete {{ key|title }}</h1>
+
+            <p class="erp-form-subtitle">
+                Please review this action before continuing.
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                <div class="erp-delete-warning">
+                    Are you sure you want to delete
+                    <strong>{{ delete }}</strong>?
+
+                    {% if key in 'users students faculty' %}
+                        <p class="mt-3 mb-0">
+                            The login account will be deactivated and its history will be kept.
+                        </p>
+                    {% else %}
+                        <p class="mt-3 mb-0">
+                            Related records may also be removed.
+                        </p>
+                    {% endif %}
+                </div>
+
+                <button type="submit" class="erp-delete-btn">
+                    Confirm Delete
+                </button>
+
+                <a class="erp-cancel-btn ms-2"
+                   href="{% url 'list' key %}">
+                    Cancel
+                </a>
+            </form>
+
+        {% else %}
+
+            <h1 class="erp-form-title">
+                {{ key|title }}
+            </h1>
+
+            <p class="erp-form-subtitle">
+                Enter the details below and save your information.
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+
+                {{ form.as_div }}
+
+                <div class="d-flex flex-wrap gap-2 mt-4">
+                    <button type="submit" class="erp-save-btn">
+                        Save Details
+                    </button>
+
+                    <a class="erp-cancel-btn"
+                       href="{% url 'list' key %}">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+
+        {% endif %}
+
+    </div>
+</div>
+
+{% endblock %}

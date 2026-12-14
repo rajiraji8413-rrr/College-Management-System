@@ -1,0 +1,648 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ key|title }} | College ERP{% endblock %}
+
+{% block extra_css %}
+<style>
+    .list-page {
+        width: 100%;
+    }
+
+    .list-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 25px;
+    }
+
+    .list-title {
+        color: #ffffff !important;
+        font-size: 27px;
+        font-weight: 800;
+        text-transform: capitalize;
+        margin: 0;
+    }
+
+    .list-title span {
+        color: #ff8c00 !important;
+    }
+
+    .list-subtitle {
+        color: #a5a5af !important;
+        font-size: 13px;
+        margin-top: 7px;
+    }
+
+    /* FILTER PANEL */
+
+    .filter-panel {
+        background: #19191d;
+        border: 1px solid #303036;
+        border-radius: 13px;
+        padding: 22px;
+        margin-bottom: 22px;
+    }
+
+    .filter-heading {
+        font-size: 15px;
+        color: #ff9d26 !important;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .filter-panel .form-control,
+    .filter-panel .form-select {
+        background: #242428 !important;
+        color: #ffffff !important;
+        border: 1px solid #3b3b43 !important;
+        min-height: 42px;
+    }
+
+    .filter-panel .form-control::placeholder {
+        color: #a0a0a8 !important;
+    }
+
+    .filter-panel .form-select option {
+        background: #242428;
+        color: #ffffff;
+    }
+
+    .filter-panel .form-control:focus,
+    .filter-panel .form-select:focus {
+        border-color: #ff8c00 !important;
+        box-shadow: 0 0 0 3px rgba(255,140,0,.12);
+    }
+
+    /* BUTTONS */
+
+    .btn-add {
+        background: #ff8c00;
+        border: 1px solid #ff8c00;
+        color: #111111 !important;
+        font-weight: 700;
+        padding: 10px 17px;
+        border-radius: 8px;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-add:hover {
+        background: #e87500;
+        color: #111111 !important;
+    }
+
+    .btn-filter {
+        background: #ff8c00;
+        border: 1px solid #ff8c00;
+        color: #111111 !important;
+        font-weight: 700;
+        padding: 9px 19px;
+        border-radius: 8px;
+    }
+
+    .btn-filter:hover {
+        background: #e87500;
+    }
+
+    .btn-reset {
+        color: #d1d1d6 !important;
+        border: 1px solid #494950;
+        padding: 9px 16px;
+        border-radius: 8px;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    .btn-reset:hover {
+        border-color: #ff8c00;
+        color: #ff9d26 !important;
+    }
+
+    .btn-bulk {
+        background: #28201a;
+        border: 1px solid #68431d;
+        color: #ffad42 !important;
+        padding: 9px 15px;
+        border-radius: 8px;
+        text-decoration: none;
+        display: inline-block;
+    }
+
+    /* EXPORT LINKS */
+
+    .export-panel {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        color: #9999a2;
+        font-size: 13px;
+    }
+
+    .export-panel a {
+        color: #ffad42 !important;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .export-panel a:hover {
+        color: #ffffff !important;
+    }
+
+    /* TABLE */
+
+    .table-panel {
+        background: #19191d;
+        border: 1px solid #303036;
+        border-radius: 13px;
+        overflow: hidden;
+        margin-bottom: 22px;
+    }
+
+    .table-panel-header {
+        padding: 18px 22px;
+        border-bottom: 1px solid #303036;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .table-panel-header h2 {
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0;
+        color: #ffffff !important;
+    }
+
+    .table-panel-header span {
+        color: #ff9d26 !important;
+    }
+
+    .erp-table {
+        width: 100%;
+        margin: 0;
+        border-collapse: collapse;
+        background: #19191d;
+    }
+
+    .erp-table thead th {
+        background: #252529 !important;
+        color: #ff9d26 !important;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .8px;
+        padding: 16px 15px;
+        border-bottom: 1px solid #3a3a40;
+        white-space: nowrap;
+    }
+
+    .erp-table tbody td {
+        background: #19191d !important;
+        color: #e6e6eb !important;
+        font-size: 13px;
+        padding: 15px;
+        border-bottom: 1px solid #2b2b30;
+        vertical-align: middle;
+    }
+
+    .erp-table tbody tr {
+        transition: .2s ease;
+    }
+
+    .erp-table tbody tr:hover td {
+        background: #252529 !important;
+        color: #ffffff !important;
+    }
+
+    .erp-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .record-id {
+        color: #ffad42 !important;
+        font-weight: 700;
+    }
+
+    /* ACTION LINKS */
+
+    .action-link {
+        color: #ffad42 !important;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+        margin-right: 8px;
+    }
+
+    .action-link:hover {
+        color: #ffffff !important;
+    }
+
+    .delete-link {
+        color: #ff7777 !important;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .delete-link:hover {
+        color: #ffaaaa !important;
+    }
+
+    .receipt-link {
+        color: #8dc7ff !important;
+        text-decoration: none;
+        font-size: 12px;
+        margin-right: 8px;
+    }
+
+    /* EMPTY STATE */
+
+    .empty-row {
+        text-align: center;
+        color: #a5a5af !important;
+        padding: 35px !important;
+    }
+
+    /* PAGINATION */
+
+    .pagination-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        color: #b8b8c2 !important;
+        font-size: 13px;
+        margin-top: 20px;
+    }
+
+    .pagination-info strong {
+        color: #ff9d26 !important;
+    }
+
+    .pagination-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .page-btn {
+        background: #222226;
+        color: #ffad42 !important;
+        border: 1px solid #424249;
+        padding: 8px 14px;
+        border-radius: 7px;
+        text-decoration: none;
+    }
+
+    .page-btn:hover {
+        background: #ff8c00;
+        color: #111111 !important;
+        border-color: #ff8c00;
+    }
+
+    @media(max-width: 768px) {
+        .list-title {
+            font-size: 23px;
+        }
+
+        .filter-panel {
+            padding: 16px;
+        }
+
+        .table-panel-header {
+            padding: 15px;
+        }
+
+        .erp-table thead th,
+        .erp-table tbody td {
+            padding: 12px 10px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="list-page">
+
+    <!-- PAGE HEADER -->
+
+    <div class="list-header">
+
+        <div>
+            <h1 class="list-title">
+                {{ key|title }} <span>Management</span>
+            </h1>
+
+            <p class="list-subtitle">
+                View, search and manage your college records.
+            </p>
+        </div>
+
+        {% if can_add %}
+        <a class="btn-add" href="{% url 'add' key %}">
+            + Add New
+        </a>
+        {% endif %}
+
+    </div>
+
+
+    <!-- FILTER PANEL -->
+
+    <div class="filter-panel">
+
+        <div class="filter-heading">
+            Search & Filter Records
+        </div>
+
+        <form method="get" class="row g-3 align-items-end">
+
+            <div class="col-md-3">
+
+                <label class="form-label">Search</label>
+
+                <input
+                    class="form-control"
+                    name="search"
+                    placeholder="Search records..."
+                    value="{{ request.GET.search }}"
+                >
+
+            </div>
+
+
+            {% for name, value, options in filters %}
+
+            <div class="col-md-2">
+
+                <label class="form-label">
+                    {{ name|title }}
+                </label>
+
+                {% if options %}
+
+                <select class="form-select" name="{{ name }}">
+
+                    <option value="">All {{ name }}</option>
+
+                    {% for v, label in options %}
+
+                    <option
+                        value="{{ v }}"
+                        {% if v == value %}selected{% endif %}
+                    >
+                        {{ label }}
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+                {% else %}
+
+                <input
+                    type="date"
+                    class="form-control"
+                    name="{{ name }}"
+                    value="{{ value }}"
+                >
+
+                {% endif %}
+
+            </div>
+
+            {% endfor %}
+
+
+            {% if key == "students" or key == "faculty" %}
+
+            <div class="col-md-2">
+
+                <label class="form-label">Status</label>
+
+                <select class="form-select" name="active">
+
+                    <option value="1">Active</option>
+
+                    <option
+                        value="0"
+                        {% if request.GET.active == "0" %}selected{% endif %}
+                    >
+                        Deactivated
+                    </option>
+
+                </select>
+
+            </div>
+
+            {% endif %}
+
+
+            <div class="col-12 d-flex flex-wrap gap-2">
+
+                <button type="submit" class="btn-filter">
+                    Apply Filters
+                </button>
+
+                <a href="?" class="btn-reset">
+                    Reset
+                </a>
+
+                {% if can_add %}
+                <a class="btn-add" href="{% url 'add' key %}">
+                    + Add New
+                </a>
+                {% endif %}
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- EXPORT OPTIONS -->
+
+    {% if key in "students faculty attendance marks student-fees payments" %}
+
+    <div class="export-panel">
+
+        <span>Export records:</span>
+
+        <a href="{% url 'report' key 'csv' %}?{{ query }}">
+            Download CSV
+        </a>
+
+        <span>|</span>
+
+        <a href="{% url 'report' key 'pdf' %}?{{ query }}">
+            Download PDF
+        </a>
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- BULK ATTENDANCE -->
+
+    {% if key == "attendance" and can_add %}
+
+    <div class="mb-3">
+        <a class="btn-bulk" href="{% url 'bulk' %}">
+            + Bulk Attendance
+        </a>
+    </div>
+
+    {% endif %}
+
+
+    <!-- RECORDS TABLE -->
+
+    <div class="table-panel">
+
+        <div class="table-panel-header">
+
+            <h2>
+                <span>●</span> {{ key|title }} Records
+            </h2>
+
+        </div>
+
+
+        <div class="table-responsive">
+
+            <table class="erp-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        {% for f in fields %}
+                        <th>{{ f }}</th>
+                        {% endfor %}
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for pk, values, editable in rows %}
+
+                    <tr>
+
+                        <td>
+                            <span class="record-id">#{{ pk }}</span>
+                        </td>
+
+                        {% for v in values %}
+
+                        <td>
+                            {{ v|default_if_none:"-" }}
+                        </td>
+
+                        {% endfor %}
+
+
+                        <td class="text-nowrap">
+
+                            {% if key == "payments" %}
+
+                            <a class="receipt-link"
+                               href="{% url 'receipt' pk %}">
+                                Receipt
+                            </a>
+
+                            {% endif %}
+
+
+                            {% if editable %}
+
+                            <a class="action-link"
+                               href="{% url 'edit' key pk %}">
+                                Edit
+                            </a>
+
+                            <a class="delete-link"
+                               href="{% url 'delete' key pk %}">
+                                Delete
+                            </a>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="20" class="empty-row">
+                            No records found.
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- PAGINATION -->
+
+    <div class="pagination-info">
+
+        <div>
+            Page <strong>{{ page.number }}</strong>
+            of <strong>{{ page.paginator.num_pages }}</strong>
+        </div>
+
+        <div class="pagination-actions">
+
+            {% if page.has_previous %}
+
+            <a class="page-btn"
+               href="?{{ query }}&page={{ page.previous_page_number }}">
+                ← Previous
+            </a>
+
+            {% endif %}
+
+
+            {% if page.has_next %}
+
+            <a class="page-btn"
+               href="?{{ query }}&page={{ page.next_page_number }}">
+                Next →
+            </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

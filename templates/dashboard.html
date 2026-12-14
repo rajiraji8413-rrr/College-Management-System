@@ -1,0 +1,450 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | College ERP{% endblock %}
+
+{% block extra_css %}
+<style>
+    .dashboard {
+        width: 100%;
+    }
+
+    .dashboard-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+
+    .dashboard-title {
+        font-size: 28px;
+        font-weight: 800;
+        color: #fff;
+        margin: 0;
+    }
+
+    .dashboard-title span {
+        color: #ff8c00;
+    }
+
+    .dashboard-subtitle {
+        color: #9999a2;
+        font-size: 13px;
+        margin-top: 8px;
+    }
+
+    .dashboard-badge {
+        background: #30200f;
+        color: #ff9d26;
+        border: 1px solid #674018;
+        border-radius: 30px;
+        padding: 9px 17px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    /* STATISTICS CARDS */
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: linear-gradient(145deg, #202024, #151518);
+        border: 1px solid #303036;
+        border-radius: 14px;
+        padding: 23px;
+        position: relative;
+        overflow: hidden;
+        transition: 0.25s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        border-color: #ff8c00;
+        box-shadow: 0 10px 30px rgba(255, 140, 0, 0.08);
+    }
+
+    .stat-card::after {
+        content: "";
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        background: rgba(255, 140, 0, 0.06);
+        border-radius: 50%;
+        right: -30px;
+        top: -35px;
+    }
+
+    .stat-label {
+        color: #aaaab3;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .stat-value {
+        color: #fff;
+        font-size: 32px;
+        font-weight: 800;
+        line-height: 1.2;
+    }
+
+    .stat-accent {
+        width: 35px;
+        height: 4px;
+        border-radius: 5px;
+        background: #ff8c00;
+        margin-top: 17px;
+    }
+
+    /* SECTION HEADING */
+
+    .section-heading {
+        font-size: 19px;
+        color: white;
+        font-weight: 700;
+        margin-bottom: 18px;
+    }
+
+    .section-heading span {
+        color: #ff8c00;
+    }
+
+    /* CHART CARDS */
+
+    .chart-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+        margin-bottom: 30px;
+    }
+
+    .chart-card {
+        background: #19191d;
+        border: 1px solid #303036;
+        border-radius: 14px;
+        padding: 22px;
+        min-width: 0;
+    }
+
+    .chart-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 20px;
+    }
+
+    .chart-container {
+        position: relative;
+        height: 220px;
+        width: 100%;
+    }
+
+    /* DATA SECTIONS */
+
+    .data-section {
+        background: #19191d;
+        border: 1px solid #303036;
+        border-radius: 14px;
+        margin-bottom: 20px;
+        overflow: hidden;
+    }
+
+    .data-section-header {
+        padding: 18px 22px;
+        border-bottom: 1px solid #303036;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #ff9d26;
+        font-size: 15px;
+        font-weight: 700;
+    }
+
+    .data-section-header::before {
+        content: "";
+        width: 4px;
+        height: 19px;
+        background: #ff8c00;
+        border-radius: 5px;
+    }
+
+    .data-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+
+    .data-list li {
+        padding: 14px 22px;
+        border-bottom: 1px solid #29292e;
+        color: #dedee3;
+        font-size: 13px;
+    }
+
+    .data-list li:last-child {
+        border-bottom: none;
+    }
+
+    .empty-state {
+        color: #92929b !important;
+        text-align: center;
+        padding: 25px !important;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1100px) {
+        .stats-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .chart-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (max-width: 650px) {
+        .stats-grid,
+        .chart-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .dashboard-title {
+            font-size: 23px;
+        }
+
+        .stat-value {
+            font-size: 27px;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- DASHBOARD HEADER -->
+
+    <div class="dashboard-header">
+
+        <div>
+            <h1 class="dashboard-title">
+                Welcome to <span>College ERP</span>
+            </h1>
+
+            <p class="dashboard-subtitle">
+                Your {{ user.get_role_display }} dashboard
+                — Manage your college activities in one place.
+            </p>
+        </div>
+
+        <div class="dashboard-badge">
+            {{ user.get_role_display }} PANEL
+        </div>
+
+    </div>
+
+
+    <!-- STATISTICS CARDS -->
+
+    <h2 class="section-heading">
+        Overview <span>/ Statistics</span>
+    </h2>
+
+    <div class="stats-grid">
+
+        {% for label, value in cards %}
+
+        <div class="stat-card">
+
+            <div class="stat-label">
+                {{ label }}
+            </div>
+
+            <div class="stat-value">
+                {{ value }}
+            </div>
+
+            <div class="stat-accent"></div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="stat-card">
+            <div class="stat-label">Dashboard statistics</div>
+            <div class="stat-value">0</div>
+            <div class="stat-accent"></div>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- ANALYTICS CHARTS -->
+
+    {% if charts %}
+
+    <h2 class="section-heading">
+        Analytics <span>/ Reports</span>
+    </h2>
+
+    <div class="chart-grid">
+
+        {% for c in charts %}
+
+        <div class="chart-card">
+
+            <h3 class="chart-title">
+                {{ c.title }}
+            </h3>
+
+            <div class="chart-container">
+                <canvas id="c{{ forloop.counter0 }}"></canvas>
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- RECENT DATA SECTIONS -->
+
+    {% for title, rows in sections %}
+
+    <div class="data-section">
+
+        <div class="data-section-header">
+            {{ title }}
+        </div>
+
+        <ul class="data-list">
+
+            {% for row in rows %}
+
+            <li>
+                {{ row }}
+            </li>
+
+            {% empty %}
+
+            <li class="empty-state">
+                No records available yet.
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+
+<!-- CHART DATA -->
+
+{{ charts|json_script:"charts" }}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const chartElement = document.getElementById("charts");
+
+    if (!chartElement || typeof Chart === "undefined") {
+        return;
+    }
+
+    const charts = JSON.parse(chartElement.textContent);
+
+    charts.forEach((c, i) => {
+
+        const canvas = document.getElementById("c" + i);
+
+        if (!canvas) return;
+
+        new Chart(canvas, {
+
+            type: c.type,
+
+            data: {
+                labels: c.labels,
+
+                datasets: [{
+                    label: c.title,
+                    data: c.data,
+
+                    backgroundColor: [
+                        "#ff8c00",
+                        "#ffad42",
+                        "#e87500",
+                        "#b85c00",
+                        "#ffbf69",
+                        "#804000"
+                    ],
+
+                    borderColor: "#ff8c00",
+                    borderWidth: 2,
+                    borderRadius: 6
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+
+                plugins: {
+                    legend: {
+                        labels: {
+                            color: "#d4d4d8"
+                        }
+                    }
+                },
+
+                scales: {
+                    x: {
+                        ticks: {
+                            color: "#aaaab3"
+                        },
+                        grid: {
+                            color: "#303036"
+                        }
+                    },
+
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: "#aaaab3"
+                        },
+                        grid: {
+                            color: "#303036"
+                        }
+                    }
+                }
+            }
+
+        });
+
+    });
+
+});
+</script>
+
+{% endblock %}

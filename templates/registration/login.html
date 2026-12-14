@@ -1,0 +1,164 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | College ERP{% endblock %}
+
+{% block extra_css %}
+<style>
+    .login-wrapper {
+        min-height: 75vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 15px;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 440px;
+        padding: 38px;
+        background: #171719;
+        border: 1px solid #38383d;
+        border-radius: 20px;
+        box-shadow: 0 15px 45px rgba(0,0,0,0.4);
+    }
+
+    .login-logo {
+        width: 65px;
+        height: 65px;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #ff9418;
+        color: #111 !important;
+        border-radius: 18px;
+        font-size: 27px;
+        font-weight: 900;
+    }
+
+    .login-title {
+        color: #ff9418 !important;
+        font-size: 27px;
+        font-weight: 800;
+        text-align: center;
+        margin-bottom: 8px;
+    }
+
+    .login-subtitle {
+        color: #b8b8c2 !important;
+        text-align: center;
+        font-size: 14px;
+        margin-bottom: 30px;
+    }
+
+    .login-card label {
+        display: block;
+        color: #f5f5f5 !important;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .login-card input {
+        width: 100%;
+        background: #242428 !important;
+        color: white !important;
+        border: 1px solid #45454d !important;
+        border-radius: 9px;
+        padding: 12px 14px;
+        margin-bottom: 15px;
+    }
+
+    .login-card input:focus {
+        border-color: #ff9418 !important;
+        box-shadow: 0 0 0 3px rgba(255,148,24,0.15);
+        outline: none;
+    }
+
+    .login-card ul.errorlist {
+        color: #ff7070 !important;
+        font-size: 13px;
+        padding-left: 20px;
+    }
+
+    .login-submit {
+        width: 100%;
+        background: #ff9418;
+        color: #111;
+        border: none;
+        border-radius: 9px;
+        padding: 13px;
+        font-weight: 800;
+        margin-top: 12px;
+        transition: 0.2s;
+    }
+
+    .login-submit:hover {
+        background: #ffad42;
+        transform: translateY(-2px);
+    }
+
+    .forgot-link {
+        display: block;
+        text-align: center;
+        color: #ffad42 !important;
+        text-decoration: none;
+        margin-top: 22px;
+        font-size: 14px;
+    }
+
+    .forgot-link:hover {
+        color: white !important;
+        text-decoration: underline;
+    }
+
+    .login-footer {
+        text-align: center;
+        color: #777780 !important;
+        font-size: 12px;
+        margin-top: 28px;
+    }
+
+    @media(max-width: 480px) {
+        .login-card {
+            padding: 25px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="login-wrapper">
+    <div class="login-card">
+
+        <div class="login-logo">C</div>
+
+        <h1 class="login-title">Welcome Back</h1>
+
+        <p class="login-subtitle">
+            Sign in to access your College ERP dashboard.
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_div }}
+
+            <button type="submit" class="login-submit">
+                SIGN IN
+            </button>
+        </form>
+
+        <a class="forgot-link" href="{% url 'password_reset' %}">
+            Forgot your password?
+        </a>
+
+        <p class="login-footer">
+            COLLEGE MANAGEMENT SYSTEM
+        </p>
+
+    </div>
+</div>
+
+{% endblock %}

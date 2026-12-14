@@ -1,0 +1,287 @@
+
+{% extends "base.html" %}
+
+{% block title %}Bulk Attendance | College ERP{% endblock %}
+
+{% block extra_css %}
+<style>
+    .attendance-wrapper {
+        max-width: 1050px;
+        margin: 25px auto;
+    }
+
+    .attendance-header {
+        margin-bottom: 25px;
+    }
+
+    .attendance-title {
+        color: #ff9418 !important;
+        font-size: 28px;
+        font-weight: 800;
+    }
+
+    .attendance-subtitle {
+        color: #b8b8c2 !important;
+        font-size: 14px;
+    }
+
+    .attendance-card {
+        background: #171719;
+        border: 1px solid #38383d;
+        border-radius: 16px;
+        padding: 25px;
+        margin-bottom: 22px;
+    }
+
+    .attendance-card h2 {
+        color: #ffffff !important;
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 20px;
+    }
+
+    .attendance-card label {
+        color: #f5f5f5 !important;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .attendance-card .form-control,
+    .attendance-card .form-select {
+        background: #242428 !important;
+        color: #ffffff !important;
+        border: 1px solid #45454d !important;
+        border-radius: 9px;
+        padding: 11px 13px;
+    }
+
+    .attendance-card .form-select option {
+        background: #242428;
+        color: white;
+    }
+
+    .attendance-card .form-control:focus,
+    .attendance-card .form-select:focus {
+        border-color: #ff9418 !important;
+        box-shadow: 0 0 0 3px rgba(255,148,24,0.15);
+    }
+
+    .attendance-load-btn {
+        background: #ff9418;
+        color: #111111;
+        border: none;
+        padding: 11px 22px;
+        border-radius: 9px;
+        font-weight: 700;
+    }
+
+    .attendance-load-btn:hover {
+        background: #ffad42;
+    }
+
+    .student-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .student-item {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        background: #222226;
+        border: 1px solid #38383f;
+        border-radius: 11px;
+        padding: 15px;
+        cursor: pointer;
+        transition: 0.2s;
+        margin: 0 !important;
+    }
+
+    .student-item:hover {
+        border-color: #ff9418;
+        background: #29251f;
+    }
+
+    .student-item input[type="checkbox"] {
+        width: 19px;
+        height: 19px;
+        accent-color: #ff9418;
+        cursor: pointer;
+        flex-shrink: 0;
+    }
+
+    .student-name {
+        color: #ffffff !important;
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    .student-status {
+        color: #a5a5af !important;
+        font-size: 12px;
+    }
+
+    .attendance-save-btn {
+        background: #ff9418;
+        color: #111111;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 9px;
+        font-weight: 800;
+        margin-top: 22px;
+    }
+
+    .attendance-save-btn:hover {
+        background: #ffad42;
+    }
+
+    .attendance-empty {
+        background: #222226;
+        border: 1px dashed #55555d;
+        border-radius: 12px;
+        padding: 30px;
+        text-align: center;
+        color: #b8b8c2 !important;
+    }
+
+    @media(max-width: 650px) {
+        .student-list {
+            grid-template-columns: 1fr;
+        }
+
+        .attendance-card {
+            padding: 18px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="attendance-wrapper">
+
+    <div class="attendance-header">
+        <h1 class="attendance-title">Bulk Attendance</h1>
+        <p class="attendance-subtitle">
+            Select a subject and date to manage student attendance.
+        </p>
+    </div>
+
+    <div class="attendance-card">
+
+        <h2>Attendance Details</h2>
+
+        <form method="get" class="row g-3 align-items-end">
+
+            <div class="col-md-5">
+                <label for="subject">Select Subject</label>
+
+                <select class="form-select" id="subject"
+                        name="subject" required>
+
+                    {% for s in subjects %}
+                    <option value="{{ s.pk }}"
+                        {% if s == subject %}selected{% endif %}>
+                        {{ s }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <label for="date">Attendance Date</label>
+
+                <input type="date" id="date"
+                       class="form-control"
+                       name="date" value="{{ date }}">
+            </div>
+
+            <div class="col-md-3">
+                <button type="submit"
+                        class="attendance-load-btn w-100">
+                    Load Students
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+    {% if subject %}
+
+    <div class="attendance-card">
+
+        <h2>Student Attendance</h2>
+
+        <p class="attendance-subtitle">
+            Subject: {{ subject }} |
+            Date: {{ date }}
+        </p>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <input type="hidden" name="subject"
+                   value="{{ subject.pk }}">
+
+            <input type="hidden" name="date"
+                   value="{{ date }}">
+
+            <div class="student-list">
+
+                {% for s in students %}
+
+                <label class="student-item">
+
+                    <input type="checkbox"
+                           name="present"
+                           value="{{ s.pk }}"
+                           {% if s.present %}checked{% endif %}>
+
+                    <div>
+                        <div class="student-name">
+                            {{ s }}
+                        </div>
+
+                        <div class="student-status">
+                            {% if s.present %}
+                                Marked Present
+                            {% else %}
+                                Not Marked Present
+                            {% endif %}
+                        </div>
+                    </div>
+
+                </label>
+
+                {% empty %}
+
+                <div class="attendance-empty">
+                    No enrolled students found for this subject.
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% if students %}
+
+            <button type="submit"
+                    class="attendance-save-btn">
+                Save Attendance
+            </button>
+
+            {% endif %}
+
+        </form>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

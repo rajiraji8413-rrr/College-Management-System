@@ -1,0 +1,159 @@
+newman
+
+College Management API
+
+→ Login admin
+  POST http://127.0.0.1:8000/api/auth/login/ [200 OK, 362B, 259ms]
+  ✓  status 200
+
+→ Login student
+  POST http://127.0.0.1:8000/api/auth/login/ [200 OK, 362B, 312ms]
+  ✓  status 200
+
+→ Invalid login
+  POST http://127.0.0.1:8000/api/auth/login/ [400 Bad Request, 387B, 333ms]
+  ✓  status 400
+
+→ List users
+  GET http://127.0.0.1:8000/api/users/ [200 OK, 726B, 65ms]
+  ✓  status 200
+
+→ List students
+  GET http://127.0.0.1:8000/api/students/ [200 OK, 426B, 67ms]
+  ✓  status 200
+
+→ List faculty
+  GET http://127.0.0.1:8000/api/faculty/ [200 OK, 429B, 63ms]
+  ✓  status 200
+
+→ List departments
+  GET http://127.0.0.1:8000/api/departments/ [200 OK, 432B, 62ms]
+  ✓  status 200
+
+→ List courses
+  GET http://127.0.0.1:8000/api/courses/ [200 OK, 451B, 85ms]
+  ✓  status 200
+
+→ List semesters
+  GET http://127.0.0.1:8000/api/semesters/ [200 OK, 403B, 81ms]
+  ✓  status 200
+
+→ List subjects
+  GET http://127.0.0.1:8000/api/subjects/ [200 OK, 451B, 65ms]
+  ✓  status 200
+
+→ List enrollments
+  GET http://127.0.0.1:8000/api/enrollments/ [200 OK, 435B, 63ms]
+  ✓  status 200
+
+→ List attendance
+  GET http://127.0.0.1:8000/api/attendance/ [200 OK, 441B, 65ms]
+  ✓  status 200
+
+→ List examinations
+  GET http://127.0.0.1:8000/api/examinations/ [200 OK, 467B, 68ms]
+  ✓  status 200
+
+→ List marks
+  GET http://127.0.0.1:8000/api/marks/ [200 OK, 450B, 67ms]
+  ✓  status 200
+
+→ List fee-structures
+  GET http://127.0.0.1:8000/api/fee-structures/ [200 OK, 433B, 69ms]
+  ✓  status 200
+
+→ List student-fees
+  GET http://127.0.0.1:8000/api/student-fees/ [200 OK, 426B, 82ms]
+  ✓  status 200
+
+→ List payments
+  GET http://127.0.0.1:8000/api/payments/ [200 OK, 409B, 80ms]
+  ✓  status 200
+
+→ List timetable
+  GET http://127.0.0.1:8000/api/timetable/ [200 OK, 439B, 78ms]
+  ✓  status 200
+
+→ List notices
+  GET http://127.0.0.1:8000/api/notices/ [200 OK, 431B, 82ms]
+  ✓  status 200
+
+→ Unauthorized
+  GET http://127.0.0.1:8000/api/students/ [401 Unauthorized, 422B, 45ms]
+  ✓  status 401
+
+→ Forbidden
+  POST http://127.0.0.1:8000/api/departments/ [403 Forbidden, 391B, 67ms]
+  ✓  status 403
+
+→ Missing fields
+  POST http://127.0.0.1:8000/api/students/ [400 Bad Request, 403B, 65ms]
+  ✓  status 400
+
+→ Nonexistent
+  GET http://127.0.0.1:8000/api/students/999999/ [404 Not Found, 390B, 67ms]
+  ✓  status 404
+
+→ Invalid ID
+  GET http://127.0.0.1:8000/api/students/abc/ [404 Not Found, 365B, 65ms]
+  ✓  status 404
+
+→ Create user
+  POST http://127.0.0.1:8000/api/users/ [201 Created, 438B, 285ms]
+  ✓  status 201
+
+→ Create student
+  POST http://127.0.0.1:8000/api/students/ [201 Created, 378B, 77ms]
+  ✓  status 201
+
+→ Duplicate student
+  POST http://127.0.0.1:8000/api/students/ [400 Bad Request, 381B, 71ms]
+  ✓  status 400
+
+→ Update student
+  PATCH http://127.0.0.1:8000/api/students/2/ [200 OK, 387B, 84ms]
+  ✓  status 200
+
+→ Enroll
+  POST http://127.0.0.1:8000/api/enrollments/ [201 Created, 387B, 73ms]
+  ✓  status 201
+
+→ Mark attendance
+  POST http://127.0.0.1:8000/api/attendance/ [201 Created, 393B, 87ms]
+  ✓  status 201
+
+→ Results
+  GET http://127.0.0.1:8000/api/marks/ [200 OK, 450B, 83ms]
+  ✓  status 200
+
+→ Record payment
+  POST http://127.0.0.1:8000/api/payments/ [201 Created, 358B, 83ms]
+  ✓  status 201
+
+→ Overpayment
+  POST http://127.0.0.1:8000/api/payments/ [400 Bad Request, 373B, 80ms]
+  ✓  status 400
+
+→ Delete student
+  DELETE http://127.0.0.1:8000/api/students/2/ [204 No Content, 310B, 78ms]
+  ✓  status 204
+
+┌─────────────────────────┬───────────────────┬───────────────────┐
+│                         │          executed │            failed │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              iterations │                 1 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│                requests │                34 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│            test-scripts │                34 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│      prerequest-scripts │                 0 │                 0 │
+├─────────────────────────┼───────────────────┼───────────────────┤
+│              assertions │                34 │                 0 │
+├─────────────────────────┴───────────────────┴───────────────────┤
+│ total run duration: 3.9s                                        │
+├─────────────────────────────────────────────────────────────────┤
+│ total data received: 3.13kB (approx)                            │
+├─────────────────────────────────────────────────────────────────┤
+│ average response time: 98ms [min: 45ms, max: 333ms, s.d.: 73ms] │
+└─────────────────────────────────────────────────────────────────┘
